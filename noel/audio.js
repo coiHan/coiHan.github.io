@@ -41,19 +41,22 @@
     62, 65, 71, 65, 62, 67, 71, 67
   ];
 
+  var DEFAULT_BGM = './assets/bgm.mp3';
+
   function createAudio(customSrc) {
-    var src = customSrc || NA.BGM_SRC || '';
+    var src = customSrc === 'synth' ? '' : (customSrc || NA.BGM_SRC || DEFAULT_BGM);
     var playing = false;
 
-    // ---------- 模式 1：用户指定了本地自定义音频（如 ?bgm=./last-christmas.mp3）----------
+    // ---------- 模式 1：MP3 背景音乐（默认 ./assets/bgm.mp3，支持平滑淡入淡出与循环）----------
     if (src) {
       var el = new Audio(src);
       el.loop = true;
+      el.preload = 'none';
       el.volume = 0;
       var fadeRaf = 0;
       function fadeTo(target, cb) {
         cancelAnimationFrame(fadeRaf);
-        var start = el.volume, t0 = performance.now(), dur = 450;
+        var start = el.volume, t0 = performance.now(), dur = 500;
         function tick(now) {
           var p = Math.min(1, (now - t0) / dur);
           el.volume = Math.max(0, Math.min(1, start + (target - start) * p));
@@ -69,7 +72,12 @@
           if (on === playing) return playing;
           playing = on;
           if (on) {
-            el.play().then(function () { fadeTo(0.65); }).catch(function () { playing = false; });
+            var p = el.play();
+            if (p && p.then) {
+              p.then(function () { if (playing) fadeTo(0.72); }).catch(function () { playing = false; });
+            } else {
+              fadeTo(0.72);
+            }
           } else {
             fadeTo(0, function () { if (!playing) el.pause(); });
           }
