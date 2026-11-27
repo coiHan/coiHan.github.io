@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Noël</title>
+  <meta name="description" content="一棵由两万多颗粒子织成的 3D 圣诞树，点击一下，整棵树散成运转的太阳系。四种主题一键切换。">
+  <meta name="theme-color" content="#06050a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f3c76a' d='M32 4l8.5 18.6 20.3 2.3-15.2 13.7 4.3 20L32 48.1 14.1 58.6l4.3-20L3.2 24.9l20.3-2.3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 粒子圣诞树，可拖拽旋转"></canvas>
+
+  <header class="hud hud-top">
+    <div class="brand">
+      <div class="brand-row">
+        <h1>Noël<span>.</span></h1>
+        <button id="btn-sound" class="sound-btn" type="button" aria-label="Toggle music" aria-pressed="false" title="Music (M)">
+          <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+          <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a10 10 0 0 1 0 14"/>
+          </svg>
+        </button>
+      </div>
+      <p class="sub"><a class="back" href="https://coihan.github.io/">coiHan ↗</a><i aria-hidden="true">/</i><span id="theme-name">Classic Noël</span></p>
+    </div>
+    <div class="tools">
+      <button id="btn-reset" class="pill" type="button">Reset <kbd>R</kbd></button>
+      <button id="btn-zen" class="pill" type="button">Hide <kbd>H</kbd></button>
+    </div>
+  </header>
+
+  <button id="btn-unzen" class="pill unzen" type="button">Show</button>
+  <div id="earth-tag" class="earth-tag" aria-hidden="true">Earth · ✦</div>
+
+  <div id="memory-stage" class="memory-stage">
+    <button class="memory-card" data-card="0" type="button" aria-label="Open postcard I">
+      <span class="memory-frame">
+        <img src="./assets/anime-1.jpg" alt="Winter memory I" decoding="async">
+        <span class="memory-cap">Noël · I</span>
+      </span>
+    </button>
+    <button class="memory-card" data-card="1" type="button" aria-label="Open postcard II">
+      <span class="memory-frame">
+        <img src="./assets/anime-2.jpg" alt="Winter memory II" decoding="async">
+        <span class="memory-cap">Noël · II</span>
+      </span>
+    </button>
+    <button class="memory-card" data-card="2" type="button" aria-label="Open postcard III">
+      <span class="memory-frame">
+        <img src="./assets/anime-3.jpg" alt="Winter memory III" decoding="async">
+        <span class="memory-cap">Noël · III</span>
+      </span>
+    </button>
+    <button class="memory-card" data-card="3" type="button" aria-label="Open postcard IV">
+      <span class="memory-frame">
+        <img src="./assets/anime-4.jpg" alt="Winter memory IV" decoding="async">
+        <span class="memory-cap">Noël · IV</span>
+      </span>
+    </button>
+    <button class="memory-card" data-card="4" type="button" aria-label="Open postcard V">
+      <span class="memory-frame">
+        <img src="./assets/anime-5.jpg" alt="Winter memory V" decoding="async">
+        <span class="memory-cap">Noël · V</span>
+      </span>
+    </button>
+    <button class="memory-card" data-card="5" type="button" aria-label="Open postcard VI">
+      <span class="memory-frame">
+        <img src="./assets/anime-6.jpg" alt="Winter memory VI" decoding="async">
+        <span class="memory-cap">Noël · VI</span>
+      </span>
+    </button>
+  </div>
+
+  <div id="memory-modal" class="memory-modal" hidden>
+    <div class="memory-sheet" role="dialog" aria-modal="true" aria-label="Postcard preview">
+      <img id="modal-img" src="./assets/anime-1.jpg" alt="Winter memory">
+      <div class="memory-bar">
+        <span id="modal-cap" class="memory-cap">Noël · I</span>
+        <div class="memory-nav">
+          <button id="modal-prev" class="pill" type="button">Prev</button>
+          <button id="modal-switch" class="pill" type="button">Next</button>
+          <button id="modal-close" class="pill" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hud hud-bottom">
+    <nav class="dock" aria-label="Controls">
+      <div id="swatches" class="swatches" role="group" aria-label="主题"></div>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="btn-morph" class="morph" type="button">Click to try</button>
+    </nav>
+  </footer>
+
+  <div id="fallback" class="fallback" hidden>
+    <div>
+      <h2>Noël.</h2>
+      <p>当前浏览器或设备没有开启 WebGL，无法渲染粒子圣诞树。<br>换一个新版 Chrome / Safari / Edge / Firefox 再试试吧 🎄</p>
+    </div>
+  </div>
+
+  <script defer src="./themes.js"></script>
+  <script defer src="./geometry.js"></script>
+  <script defer src="./shaders.js"></script>
+  <script defer src="./renderer.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

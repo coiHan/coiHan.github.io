@@ -112,8 +112,17 @@
 #desktop-shell .os-link-button{border:0;background:transparent;padding:4px 0;font-size:12px;color:#526a45;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
 #desktop-shell .os-link-button span{margin-left:10px}
 #desktop-shell .os-project-feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;padding:5px 0 28px}
+#desktop-shell .os-project-feature+.os-project-feature{border-top:1px solid #d5dcc6;padding-top:26px}
 #desktop-shell .os-project-art{position:relative;aspect-ratio:1/1.12;background:#e3e6d5;border:1px solid #b7c0a6;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #desktop-shell .os-project-art::before{content:"";position:absolute;inset:7px;border:1px solid #f5f4e6}
+#desktop-shell .os-project-art-noel{background:radial-gradient(circle at 50% 44%,#2e3f38,#1b2522 72%);border-color:#53665d}
+#desktop-shell .os-project-art-noel::before{border-color:rgba(243,215,156,.26)}
+#desktop-shell .os-noel-ring{position:absolute;border:1px solid rgba(243,215,156,.34);border-radius:50%}
+#desktop-shell .os-noel-ring-outer{width:76%;height:76%;transform:rotate(-20deg) scaleY(.44)}
+#desktop-shell .os-noel-ring-inner{width:54%;height:54%;transform:rotate(24deg) scaleY(.52);border-color:rgba(167,209,224,.32)}
+#desktop-shell .os-noel-star{position:absolute;top:24%;font-size:15px;color:#f3cf82;text-shadow:0 0 12px rgba(243,207,130,.7)}
+#desktop-shell .os-project-art-noel .os-art-center{color:#f5ebd4;background:transparent;text-shadow:0 0 18px rgba(243,207,130,.32)}
+#desktop-shell .os-project-art-noel .os-art-caption{color:#b7c4b4}
 #desktop-shell .os-orbit{position:absolute;border:1px solid #93a381;border-radius:50%;width:70%;height:70%}
 #desktop-shell .os-orbit-one{transform:rotate(30deg) scaleX(.55)}
 #desktop-shell .os-orbit-two{transform:rotate(-30deg) scaleX(.55)}
